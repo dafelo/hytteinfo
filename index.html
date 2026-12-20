@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hüttenwetter</title>
+<meta name="description" content="Wetter, Gezeiten sowie Sonnenauf- und -untergang für einen Ort an der norwegischen Küste.">
+<meta name="theme-color" content="#0f3b5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hüttenwetter">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a141d);--ink:light-dark(#10202e,#e7eef4);--mut:light-dark(#4d6172,#9fb3c3);
+--fjord:light-dark(#0f3b5c,#0d2a40);--line:light-dark(#d6e1ea,#1d3244);--card:light-dark(#f1f6fa,#0f1f2c);
+--rot:light-dark(#c0271c,#ff6f5e);--see:light-dark(#1d6a9a,#2f80b3);--seel:light-dark(#0f4c75,#8fcaf0);
+--nacht:light-dark(#1d3d5b,#050d15);--daemm:light-dark(#7499b8,#173550);--tag:light-dark(#d9ebf7,#2a5676);
+--sonne:#f0ad1f;--wolke:light-dark(#e4ebf1,#5a6e7f);--mond:light-dark(#8aa0b5,#d3dde6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.zahl,.datum{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+button,input{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
+header,footer{background:var(--fjord);color:#fff}
+header{padding:calc(18px + env(safe-area-inset-top)) env(safe-area-inset-right) 16px env(safe-area-inset-left)}
+.neu{margin-left:6px;padding:4px 12px;min-height:32px;border-radius:16px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+h1{font-size:clamp(32px,7vw,48px)}
+.ort{margin:4px 0 14px;color:#c6d8e6;font-size:15px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.nav .pf{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:transparent;color:#fff;font-size:22px;line-height:1}
+.nav .pf:hover{background:#ffffff1a}
+.tg{flex:1 1 200px;min-width:0}
+.rel{font-size:14px;color:#c6d8e6}
+.datum{font-size:clamp(24px,5vw,32px);font-weight:600}
+.nav .hb{height:44px;padding:0 16px;border-radius:22px;border:0;background:#fff;color:var(--fjord);font-weight:600}
+.nav input{height:44px;padding:0 10px;border-radius:10px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;color-scheme:dark}
+.bild{padding:14px 0 6px;border-bottom:1px solid var(--line)}
+svg#bild{display:block;width:100%}
+.lab{font:500 13px Barlow,system-ui,sans-serif;fill:var(--ink);stroke:var(--bg);stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round}
+.lab .b{font-weight:600}
+.ax{font:13px Barlow,system-ui,sans-serif;fill:var(--mut)}
+.tmp{font:600 14px Barlow,system-ui,sans-serif;fill:var(--ink)}
+.sl{font:500 13px Barlow,system-ui,sans-serif;fill:#fff}
+.nacht{fill:var(--nacht)}.daemm{fill:var(--daemm)}.tag{fill:var(--tag)}
+.see{fill:var(--see);opacity:.93}.seel{fill:none;stroke:var(--seel);stroke-width:2}
+.pkt{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.jetzt{stroke:var(--rot);stroke-width:2.5}.jt{font:600 13px Barlow,system-ui,sans-serif;fill:var(--rot)}
+.tage{padding:14px 0 4px}
+.tage h2,.p h2{font-size:22px;margin-bottom:10px}
+#tage{display:flex;gap:8px;padding-bottom:10px}
+#tage button{flex:none;width:84px;display:grid;justify-items:center;gap:2px;padding:10px 4px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+#tage button.an{border:2px solid var(--rot);background:var(--bg)}
+#tage .mut{color:var(--mut)}
+.ik{width:28px;height:28px;color:var(--ink)}
+.ik.xl{width:64px;height:64px}
+.ps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;padding:18px 0 28px}
+.p{background:var(--card);border-radius:18px;padding:18px}
+.gross{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.zahl{font-size:clamp(40px,9vw,52px)}
+.mut{color:var(--mut)}
+.akz{color:var(--rot);font-weight:600}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+dt{color:var(--mut)}dd{margin:0;font-weight:500}
+.hin{margin:0;color:var(--mut)}
+.std{display:flex;gap:4px;margin-top:16px;padding-bottom:6px}
+.std div{flex:none;width:58px;display:grid;justify-items:center;gap:1px;font-size:14px;padding:6px 0;border-radius:10px;background:var(--bg)}
+.std b{font-size:16px}
+.gz{list-style:none;margin:0 0 14px;padding:0}
+.gz li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
+.gz li span:first-child{width:36px;font-weight:600}
+.gz li span:last-child{margin-left:auto}
+.gz li.vorbei{color:var(--mut)}
+.quelle{margin:14px 0 0;font-size:13px;color:var(--mut)}
+footer{padding:18px 0 calc(24px + env(safe-area-inset-bottom));font-size:14px;color:#c6d8e6}
+footer a{color:#fff}
+footer p{margin:0 0 6px;max-width:70ch}
+@media (min-width:900px){.nav{flex-wrap:nowrap}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-sonne" viewBox="0 0 24 24"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" style="stroke:var(--sonne);stroke-width:2;stroke-linecap:round"/><circle cx="12" cy="12" r="4.6" style="fill:var(--sonne)"/></symbol>
+<symbol id="s-mond" viewBox="0 0 24 24"><path d="M14.5 3.5a8.5 8.5 0 1 0 6 13.5 7 7 0 0 1-6-13.5z" style="fill:var(--mond)"/></symbol>
+<symbol id="s-wolke" viewBox="0 0 24 24"><path d="M7 19a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 10.5 4.25 4.25 0 0 1 17.3 19Z" style="fill:var(--wolke);stroke:currentColor;stroke-width:1.4;stroke-linejoin:round"/></symbol>
+<symbol id="s-teil" viewBox="0 0 24 24"><use href="#s-sonne" x="-4" y="-5" width="20" height="20"/><use href="#s-wolke" x="2" y="2" width="22" height="22"/></symbol>
+<symbol id="s-teilmond" viewBox="0 0 24 24"><use href="#s-mond" x="-3" y="-5" width="20" height="20"/><use href="#s-wolke" x="2" y="2" width="22" height="22"/></symbol>
+<symbol id="s-nebel" viewBox="0 0 24 24"><use href="#s-wolke" y="-4" width="24" height="24"/><path d="M4 18.5h16M6 21.5h12" style="stroke:var(--mut);stroke-width:2;stroke-linecap:round"/></symbol>
+<symbol id="s-niesel" viewBox="0 0 24 24"><use href="#s-wolke" y="-3" width="24" height="24"/><g style="fill:var(--see)"><circle cx="8.5" cy="19.5" r="1.2"/><circle cx="12.5" cy="21.5" r="1.2"/><circle cx="16.5" cy="19.5" r="1.2"/></g></symbol>
+<symbol id="s-regen" viewBox="0 0 24 24"><use href="#s-wolke" y="-3" width="24" height="24"/><path d="M9 18l-1.5 3.8M13 18l-1.5 3.8M17 18l-1.5 3.8" style="stroke:var(--see);stroke-width:2;stroke-linecap:round"/></symbol>
+<symbol id="s-schnee" viewBox="0 0 24 24"><use href="#s-wolke" y="-3" width="24" height="24"/><path d="M8 18v3.6M6.2 19.8h3.6M16 18v3.6M14.2 19.8h3.6M12 20v3" style="stroke:var(--see);stroke-width:1.6;stroke-linecap:round"/></symbol>
+<symbol id="s-gewitter" viewBox="0 0 24 24"><use href="#s-wolke" y="-3" width="24" height="24"/><path d="M12.8 15.5l-3.3 4.6h2.6l-1 3.4 3.8-5.1h-2.6l1.2-2.9z" style="fill:var(--sonne)"/></symbol>
+</defs></svg>
+
+<header>
+ <div class="w">
+  <h1>Hüttenwetter</h1>
+  <p class="ort">Radfjorden, Holsnøy · Alver, Vestland · 60,60° N 5,09° O</p>
+  <div class="nav">
+   <button class="pf" id="vor" aria-label="Vorheriger Tag">‹</button>
+   <div class="tg"><div class="rel" id="rel">Heute</div><div class="datum" id="datum">–</div></div>
+   <button class="pf" id="nach" aria-label="Nächster Tag">›</button>
+   <button class="hb" id="heute">Heute</button>
+   <input type="date" id="wahl" aria-label="Datum wählen">
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="bild"><div class="w"><svg id="bild" height="250" role="img" aria-label="Tagesverlauf mit Wetter, Tageslicht und Wasserstand"></svg></div></section>
+ <section class="tage" id="tagband" hidden><div class="w"><h2>Die nächsten Tage</h2><div class="scroll" id="tage"></div></div></section>
+ <div class="w ps">
+  <section class="p" id="pw"><h2>Wetter</h2><p class="hin">Wetterdaten werden geladen …</p></section>
+  <section class="p" id="pg"><h2>Gezeiten</h2><p class="hin">Gezeiten werden geladen …</p></section>
+  <section class="p" id="ps"><h2>Sonne</h2></section>
+ </div>
+</main>
+
+<footer>
+ <div class="w">
+  <p>Wetter: Vorhersage von <a href="https://open-meteo.com/">Open-Meteo</a> (Modelldaten für eine Rasterzelle von etwa 10 km), beim Öffnen und danach alle 30 Minuten abgerufen. Ohne Netz zeigt die App den letzten Stand.</p>
+  <p>Gezeiten: Vorhersage von <a href="https://www.kartverket.no/til-sjos/se-havniva">Kartverket</a>, Bezugspegel Bergen (Faktor 1,01), Höhen in cm über Seekartennull. Ohne Windstau und Luftdruckeffekt. Bis Januar 2028 auch ohne Netz verfügbar.</p>
+  <p>Sonne und Mond: auf dem Gerät berechnet, auf etwa eine Minute genau.</p>
+ </div>
+</footer>
+
+<script>
+{
+const LAT=60.5986,LON=5.0910,R=Math.PI/180,TZ='Europe/Oslo';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ok=v=>typeof v==='number'&&isFinite(v);
+const nz=v=>v==null||v===''?null:Number(v);
+const fU=new Intl.DateTimeFormat('de-DE',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
+const fT=new Intl.DateTimeFormat('de-DE',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fS=new Intl.DateTimeFormat('de-DE',{timeZone:TZ,weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+const fI=new Intl.DateTimeFormat('sv-SE',{timeZone:TZ});
+const fH=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',hourCycle:'h23'});
+const uhr=t=>fU.format(new Date(t));
+const heute=()=>fI.format(new Date());
+const teile=s=>s.split('-').map(Number);
+const plus=(s,n)=>{const [y,m,d]=teile(s);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10)};
+const lastSun=(y,m)=>{const d=new Date(Date.UTC(y,m+1,0));return Date.UTC(y,m,d.getUTCDate()-d.getUTCDay(),1)};
+const off=t=>{const y=new Date(t).getUTCFullYear();return t>=lastSun(y,2)&&t<lastSun(y,9)?2:1};
+const lokal=s=>{const [y,m,d,h=0,mi=0]=s.split(/[-T:]/).map(Number);const u=Date.UTC(y,m-1,d,h,mi),t=u-36e5;return off(t)===2?u-72e5:t};
+const f=(v,n=0)=>ok(v)?v.toLocaleString('de-DE',{minimumFractionDigits:n,maximumFractionDigits:n}):'–';
+const grad=v=>ok(v)?`${Math.round(v)+0}°`:'–';
+const RI=['N','NO','O','SO','S','SW','W','NW'];
+const ri=d=>ok(d)?RI[Math.round((d%360+360)%360/45)%8]:'';
+const dauer=ms=>{const m=Math.round(ms/6e4),h=Math.floor(m/60),r=m%60;return h?`${h} h ${r} min`:`${r} min`};
+const WT=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const kurz=s=>{const [y,m,d]=teile(s);return `${WT[new Date(Date.UTC(y,m-1,d)).getUTCDay()]} ${d}.${m}.`};
+const TXT={0:'Klar',1:'Überwiegend klar',2:'Teils bewölkt',3:'Bedeckt',45:'Nebel',48:'Nebel mit Reif',51:'Leichter Nieselregen',53:'Nieselregen',55:'Starker Nieselregen',56:'Gefrierender Nieselregen',57:'Gefrierender Nieselregen',61:'Leichter Regen',63:'Regen',65:'Starker Regen',66:'Gefrierender Regen',67:'Gefrierender Regen',71:'Leichter Schneefall',73:'Schneefall',75:'Starker Schneefall',77:'Schneegriesel',80:'Leichte Regenschauer',81:'Regenschauer',82:'Heftige Regenschauer',85:'Leichte Schneeschauer',86:'Schneeschauer',95:'Gewitter',96:'Gewitter mit Hagel',99:'Gewitter mit Hagel'};
+const ikon=(c,nacht)=>!ok(c)?'wolke':c<=1?(nacht?'mond':'sonne'):c===2?(nacht?'teilmond':'teil'):c===3?'wolke':c<50?'nebel':c<60?'niesel':c<70||(c>=80&&c<85)?'regen':c<90?'schnee':'gewitter';
+const wolkenwort=v=>v<20?'klar':v<60?'wechselnd':v<=90?'stark bewölkt':'bedeckt';
+
+function sonne(s){
+ const [y,m,d]=teile(s);
+ const n=Math.round(Date.UTC(y,m-1,d,12)/864e5+2440587.5-2451545);
+ const J=n-LON/360,M=(357.5291+0.98560028*J)%360*R;
+ const C=1.9148*Math.sin(M)+0.02*Math.sin(2*M)+0.0003*Math.sin(3*M);
+ const L=(M/R+C+282.9372)%360*R;
+ const Jt=2451545+J+0.0053*Math.sin(M)-0.0069*Math.sin(2*L);
+ const dek=Math.asin(Math.sin(L)*Math.sin(23.4397*R));
+ const zeit=j=>(j-2440587.5)*864e5;
+ const bei=h=>{const c=(Math.sin(h*R)-Math.sin(LAT*R)*Math.sin(dek))/(Math.cos(LAT*R)*Math.cos(dek));
+  if(c>1)return 'nie';if(c<-1)return 'immer';const w=Math.acos(c)/R/360;return [zeit(Jt-w),zeit(Jt+w)]};
+ return {mittag:zeit(Jt),hoch:90-LAT+dek/R,auf:bei(-0.833),daemm:bei(-6)};
+}
+const tagLaenge=S=>Array.isArray(S.auf)?S.auf[1]-S.auf[0]:S.auf==='immer'?864e5:0;
+const MN=[[1.85,'Neumond'],[5.54,'Zunehmende Sichel'],[9.23,'Erstes Viertel'],[12.92,'Zunehmender Mond'],[16.61,'Vollmond'],[20.3,'Abnehmender Mond'],[23.99,'Letztes Viertel'],[27.68,'Abnehmende Sichel'],[31,'Neumond']];
+function mond(t){
+ const P=29.530588853,a=(((t/864e5+2440587.5-2451550.1)/P)%1+1)%1*P;
+ return {a,ill:Math.round((1-Math.cos(2*Math.PI*a/P))/2*100),name:MN.find(x=>a<x[0])[1],
+  tide:a<=2||a>=27.5||(a>=13&&a<=17)?'Springtidenzeit: großer Tidenhub, kräftige Strömung in den Straumen.':Math.abs(a-7.4)<=2||Math.abs(a-22.1)<=2?'Nippzeit: kleiner Tidenhub, schwache Strömung.':''};
+}
+
+let tag=heute(),letzt=tag,T=[],Tf=[],Td=[],Tk=[],H=[],D=[],meta=null,wst='laden',gst='laden',offline=false,wZeit=0,gLaed='';
+const norm=a=>(Array.isArray(a)?a:[]).map(x=>({e:Date.parse(x&&x.t),cm:nz(x&&x.cm),hw:!!(x&&x.hw===true)})).filter(x=>ok(x.e)&&ok(x.cm));
+const misch=()=>{const m=new Map();for(const x of [...Tf,...Td,...Tk])m.set(x.e,x);T=[...m.values()].sort((a,b)=>a.e-b.e)};
+const LS='huettenwetter:';
+const lies=k=>{try{return JSON.parse(localStorage.getItem(LS+k))}catch(e){return null}};
+const schreib=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}};
+function hoehe(t){const i=T.findIndex(x=>x.e>t);if(i<1)return null;const a=T[i-1],b=T[i];if(b.e-a.e>10*36e5)return null;return a.cm+(b.cm-a.cm)*(1-Math.cos(Math.PI*(t-a.e)/(b.e-a.e)))/2}
+
+function setWetter(w){
+ meta=w&&typeof w==='object'?w:null;H=[];D=[];Td=[];
+ if(meta){
+  const s=meta.stunden||{},z=Array.isArray(s.zeit)?s.zeit:[],g=meta.tage||{},q=Array.isArray(g.zeit)?g.zeit:[];
+  const at=(o,k,i)=>Array.isArray(o[k])?nz(o[k][i]):null;
+  const ep=t=>typeof t==='number'?t*1000:/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(t)?lokal(t):NaN;
+  H=z.map((t,i)=>({e:ep(t),temp:at(s,'temp',i),code:at(s,'code',i),regen:at(s,'regen',i),pp:at(s,'regenwahrsch',i),wolken:at(s,'wolken',i),wind:at(s,'wind',i),boeen:at(s,'boeen',i),ri:at(s,'richtung',i),druck:at(s,'druck',i)})).filter(h=>ok(h.e)).map(h=>(h.std=+fH.format(new Date(h.e))%24,h));
+  D=q.map((t,i)=>({tag:typeof t==='number'?fI.format(new Date(t*1000+432e5)):String(t),code:at(g,'code',i),max:at(g,'max',i),min:at(g,'min',i),regen:at(g,'regen',i),pp:at(g,'regenwahrsch',i),wind:at(g,'windmax',i),boeen:at(g,'boeenmax',i),ri:at(g,'richtung',i)})).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d.tag));
+  Td=norm(meta.gezeiten);
+ }
+ misch();
+}
+const nachtUm=t=>{const S=sonne(fI.format(new Date(t)));return Array.isArray(S.auf)?t<S.auf[0]||t>S.auf[1]:S.auf==='nie'};
+const stand=()=>{const t=Date.parse(meta&&meta.stand);if(!ok(t))return '';const alt=Date.now()-t>864e5;return `<p class="quelle">Vorhersage Open-Meteo, abgerufen ${esc(fS.format(new Date(t)))} Uhr${offline?' <span class="akz">– keine Verbindung, letzter Stand</span>':alt?' <span class="akz">– älter als ein Tag</span>':''}<button class="neu" data-neu>Neu abrufen</button></p>`};
+
+function pWetter(t0,t1,ist){
+ const el=$('pw');
+ const MS={laden:'Das Wetter wird abgerufen …',fehler:'Keine Verbindung: Das Wetter konnte nicht abgerufen werden, und es ist noch kein früherer Stand gespeichert.'};
+ if(wst!=='ok'){el.innerHTML=`<h2>Wetter</h2><p class="hin">${MS[wst]||MS.laden}</p>${wst==='fehler'?'<p class="quelle"><button class="neu" data-neu>Neu abrufen</button></p>':''}`;return}
+ const hs=H.filter(h=>h.e>=t0&&h.e<t1),dd=D.find(d=>d.tag===tag);
+ if(!hs.length){el.innerHTML=`<h2>Wetter</h2><p class="hin">Für diesen Tag gibt es keine Vorhersage. ${D.length?`Sie reicht vom ${esc(kurz(D[0].tag))} bis ${esc(kurz(D[D.length-1].tag))}`:''}</p>${stand()}`;return}
+ const n=Date.now();
+ const fo=ist?([...hs].reverse().find(h=>h.e<=n)||hs[0]):(hs.find(h=>h.std===12)||hs[Math.floor(hs.length/2)]);
+ const v=H[H.indexOf(fo)-6];
+ const tend=v&&ok(fo.druck)&&ok(v.druck)?(fo.druck-v.druck>=1.5?', steigend':fo.druck-v.druck<=-1.5?', fallend':', gleichbleibend'):'';
+ const zeig=ist?hs.filter(h=>h.e>=fo.e):hs;
+ el.innerHTML=`<h2>Wetter</h2>
+ <div class="gross"><svg class="ik xl" aria-hidden="true"><use href="#s-${ikon(fo.code,nachtUm(fo.e))}"/></svg><span class="zahl">${grad(fo.temp)}</span><div><b>${esc(TXT[fo.code]||'–')}</b><br><span class="mut">${ist?'jetzt, '+uhr(fo.e)+' Uhr':'um 12 Uhr'}</span></div></div>
+ <dl>
+  <dt>Tag</dt><dd>${dd?`${grad(dd.min)} bis ${grad(dd.max)}, ${esc(TXT[dd.code]||'')}`:'–'}</dd>
+  <dt>Wind</dt><dd>${ri(fo.ri)} ${f(fo.wind)} m/s, Böen ${f(fo.boeen)} m/s${dd&&ok(dd.boeen)?` <span class="mut">(Tag max. ${f(dd.boeen)})</span>`:''}</dd>
+  <dt>Niederschlag</dt><dd>${dd?`${f(dd.regen,1)} mm am Tag${ok(dd.pp)?`, Wahrscheinlichkeit ${f(dd.pp)} %`:''}`:'–'}</dd>
+  <dt>Bewölkung</dt><dd>${ok(fo.wolken)?`${f(fo.wolken)} % (${wolkenwort(fo.wolken)})`:'–'}</dd>
+  <dt>Luftdruck</dt><dd>${f(fo.druck)} hPa${tend}</dd>
+ </dl>
+ <div class="scroll std" aria-label="Stündliche Vorhersage">${zeig.map(h=>`<div><span class="mut">${String(h.std).padStart(2,'0')} Uhr</span><svg class="ik" aria-hidden="true"><use href="#s-${ikon(h.code,nachtUm(h.e))}"/></svg><b>${grad(h.temp)}</b><span>${ok(h.regen)&&h.regen>0?f(h.regen,1)+' mm':'&nbsp;'}</span><span class="mut">${ri(h.ri)} ${f(h.wind)}</span></div>`).join('')}</div>
+ ${stand()}`;
+}
+
+function pGez(t0,t1,ist){
+ const el=$('pg');
+ if(!T.length){el.innerHTML=`<h2>Gezeiten</h2><p class="hin">${gst==='laden'?'Gezeiten werden geladen …':'Die Gezeitentabelle konnte nicht geladen werden.'}</p>`;return}
+ const tg=T.filter(x=>x.e>=t0&&x.e<t1),M=mond((t0+t1)/2),n=Date.now();
+ const mondHtml=`<dl><dt>Mond</dt><dd>${M.name}, ${M.ill} % beleuchtet</dd></dl>${M.tide?`<p class="quelle" style="margin-top:8px">${M.tide}</p>`:''}`;
+ if(!tg.length&&gLaed===tag){el.innerHTML=`<h2>Gezeiten</h2><p class="hin">Gezeiten werden bei Kartverket abgerufen …</p>${mondHtml}`;return}
+ if(!tg.length){el.innerHTML=`<h2>Gezeiten</h2><p class="hin">Keine Gezeitendaten für diesen Tag. Gespeichert sind sie vom ${esc(kurz(fI.format(new Date(T[0].e))))} bis ${esc(kurz(fI.format(new Date(T[T.length-1].e))))}</p>${mondHtml}`;return}
+ const hw=tg.filter(x=>x.hw),nw=tg.filter(x=>!x.hw);
+ const hub=hw.length&&nw.length?Math.round(Math.max(...hw.map(x=>x.cm))-Math.min(...nw.map(x=>x.cm))):null;
+ let kopf=`<div class="gross"><span class="zahl">${hub!=null?hub+' cm':'–'}</span><span class="mut">Tidenhub</span></div>`;
+ const j=T.findIndex(x=>x.e>n);
+ if(ist&&j>0){
+  const a=T[j-1],b=T[j],m30=18e5,nm=x=>x.hw?'Hochwasser':'Niedrigwasser';
+  let g,k;
+  if(n-a.e<=m30){g='Stauwasser';k=`um ${nm(a)} ${uhr(a.e)}`}
+  else if(b.e-n<=m30){g='Stauwasser';k=`um ${nm(b)} ${uhr(b.e)}`}
+  else{g=b.hw?'Auflaufend':'Ablaufend';k=`${dauer(n-a.e)} nach ${a.hw?'HW':'NW'}`}
+  const h=hoehe(n);
+  kopf=`<div class="gross"><span class="zahl">${g}</span><span class="mut">${k}</span></div>
+  <dl style="margin-bottom:12px"><dt>Nächstes</dt><dd>${b.hw?'HW':'NW'} ${uhr(b.e)} Uhr, in ${dauer(b.e-n)}</dd><dt>Jetzt</dt><dd>${h!=null?`ca. ${Math.round(h)} cm`:'–'}</dd><dt>Tidenhub</dt><dd>${hub!=null?hub+' cm':'–'}</dd></dl>`;
+ }
+ el.innerHTML=`<h2>Gezeiten</h2>${kopf}
+ <ul class="gz">${tg.map(x=>`<li class="${ist&&x.e<n?'vorbei':''}"><span>${x.hw?'HW':'NW'}</span><span>${uhr(x.e)} Uhr</span><span>${Math.round(x.cm)} cm</span></li>`).join('')}</ul>
+ ${mondHtml}
+ <p class="quelle">Kartverket, Pegel Bergen, cm über Seekartennull. Zeiten in Ortszeit.</p>`;
+}
+
+function pSonne(){
+ const S=sonne(tag),V=sonne(plus(tag,-1)),L=tagLaenge(S),dl=Math.round((L-tagLaenge(V))/6e4);
+ const auf=Array.isArray(S.auf),dm=S.daemm;
+ $('ps').innerHTML=`<h2>Sonne</h2>
+ <div class="gross"><svg class="ik xl" aria-hidden="true"><use href="#s-sonne"/></svg><div><span class="zahl">${auf?uhr(S.auf[0]):'–'}</span><br><span class="mut">Aufgang</span></div><div><span class="zahl">${auf?uhr(S.auf[1]):'–'}</span><br><span class="mut">Untergang</span></div></div>
+ <dl>
+  <dt>Tageslänge</dt><dd>${dauer(L)} <span class="mut">(${dl>0?'+':dl<0?'−':'±'}${Math.abs(dl)} min zum Vortag)</span></dd>
+  <dt>Dämmerung</dt><dd>${Array.isArray(dm)?`hell ab ${uhr(dm[0])}, dunkel ab ${uhr(dm[1])}`:dm==='immer'?'Es wird die ganze Nacht nicht richtig dunkel.':'–'}</dd>
+  <dt>Höchststand</dt><dd>${uhr(S.mittag)} Uhr, ${f(S.hoch)}° über dem Horizont</dd>
+ </dl>
+ <p class="quelle">Dämmerung: bürgerlich, Sonne 6° unter dem Horizont.</p>`;
+}
+
+function pTage(){
+ const h=heute(),tage=D.filter(d=>d.tag>=h);
+ $('tagband').hidden=!tage.length;
+ $('tage').innerHTML=tage.map(d=>`<button data-tag="${esc(d.tag)}" class="${d.tag===tag?'an':''}" aria-pressed="${d.tag===tag}"><span>${d.tag===h?'Heute':esc(kurz(d.tag).replace(/\d+\.$/,''))}</span><svg class="ik" aria-hidden="true"><use href="#s-${ikon(d.code,false)}"/></svg><b>${grad(d.max)}</b><span class="mut">${grad(d.min)}</span></button>`).join('');
+}
+
+function draw(){
+ const svg=$('bild'),W=svg.clientWidth;if(!W)return;
+ const Hh=W<600?250:300,t0=lokal(tag+'T00:00'),t1=lokal(plus(tag,1)+'T00:00'),x=t=>(t-t0)/(t1-t0)*W;
+ const top=58,bot=Hh-26,n=Date.now(),ist=tag===heute(),S=sonne(tag);
+ svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.setAttribute('height',Hh);
+ let s=`<rect class="nacht" x="0" y="${top}" width="${W}" height="${bot-top}"/>`;
+ const band=(v,c)=>{if(v==='immer')s+=`<rect class="${c}" x="0" y="${top}" width="${W}" height="${bot-top}"/>`;else if(Array.isArray(v)){const a=Math.max(0,x(v[0])),b=Math.min(W,x(v[1]));if(b>a)s+=`<rect class="${c}" x="${a}" y="${top}" width="${b-a}" height="${bot-top}"/>`}};
+ band(S.daemm,'daemm');band(S.auf,'tag');
+ // Wetter alle drei Stunden
+ const hs=H.filter(h=>h.e>=t0&&h.e<t1&&h.std%3===0);
+ if(hs.length)for(const h of hs){const X=Math.min(W-16,Math.max(16,x(h.e)+(x(h.e+36e5)-x(h.e))/2));
+  s+=`<use href="#s-${ikon(h.code,nachtUm(h.e))}" x="${X-12}" y="2" width="24" height="24" style="color:var(--ink)"/><text class="tmp" x="${X}" y="46" text-anchor="middle">${grad(h.temp)}</text>`}
+ else if(wst==='ok')s+=`<text class="ax" x="0" y="30">Keine Wettervorhersage für diesen Tag</text>`;
+ // Wasserstand
+ const pts=[];for(let t=t0;t<=t1;t+=6e5){const h=hoehe(t);if(h==null){pts.length=0;break}pts.push([x(t),h])}
+ const tg=T.filter(e=>e.e>=t0&&e.e<t1);
+ if(pts.length){
+  const lo=Math.min(0,...pts.map(p=>p[1]-10)),hi=Math.max(220,...pts.map(p=>p[1]+10));
+  const y=v=>bot-(v-lo)/(hi-lo)*(bot-top-34);
+  const line=pts.map((p,i)=>`${i?'L':'M'}${p[0].toFixed(1)} ${y(p[1]).toFixed(1)}`).join('');
+  s+=`<path class="see" d="${line}L${W} ${bot}L0 ${bot}Z"/><path class="seel" d="${line}"/>`;
+  for(const e of tg){const X=x(e.e),Y=y(e.cm),an=X<44?'start':X>W-44?'end':'middle';
+   s+=`<circle class="pkt" cx="${X}" cy="${Y}" r="4"/><text class="lab" x="${X}" y="${Y-24}" text-anchor="${an}"><tspan class="b">${e.hw?'HW':'NW'} ${uhr(e.e)}</tspan><tspan x="${X}" dy="15">${Math.round(e.cm)} cm</tspan></text>`}
+  if(ist&&n>=t0&&n<t1){const X=x(n),h=hoehe(n);s+=`<line class="jetzt" x1="${X}" x2="${X}" y1="${top-6}" y2="${bot}"/>`;if(h!=null)s+=`<circle cx="${X}" cy="${y(h)}" r="5" style="fill:var(--rot)"/>`}
+ }else{
+  s+=`<text class="lab" x="${W/2}" y="${(top+bot)/2}" text-anchor="middle">Keine Gezeitendaten für diesen Tag</text>`;
+  if(ist&&n>=t0&&n<t1){const X=x(n);s+=`<line class="jetzt" x1="${X}" x2="${X}" y1="${top-6}" y2="${bot}"/>`}
+ }
+ if(Array.isArray(S.auf)){const a=x(S.auf[0]),b=x(S.auf[1]),la=a>=100,lb=b<=W-112;
+  s+=`<text class="sl" x="${la?a-6:a+6}" y="${bot-8}" text-anchor="${la?'end':'start'}">Aufgang ${uhr(S.auf[0])}</text><text class="sl" x="${lb?b+6:b-6}" y="${bot-8}" text-anchor="${lb?'start':'end'}">Untergang ${uhr(S.auf[1])}</text>`}
+ // Stundenachse
+ const jx=ist&&n>=t0&&n<t1?x(n):-99;
+ for(const hh of ['00','06','12','18']){const X=x(lokal(`${tag}T${hh}:00`));if(Math.abs(X-jx)>34)s+=`<text class="ax" x="${X+(hh==='00'?0:0)}" y="${Hh-7}" text-anchor="${hh==='00'?'start':'middle'}">${hh}:00</text>`}
+ if(jx>=0)s+=`<text class="jt" x="${Math.min(W-16,Math.max(16,jx))}" y="${Hh-7}" text-anchor="middle">jetzt</text>`;
+ svg.innerHTML=s;
+}
+
+function render(){
+ const [y,m,d]=teile(tag),h=heute(),t0=lokal(tag+'T00:00'),t1=lokal(plus(tag,1)+'T00:00'),ist=tag===h;
+ const diff=Math.round((Date.UTC(y,m-1,d)-Date.UTC(...teile(h).map((v,i)=>i===1?v-1:v)))/864e5);
+ $('rel').textContent=diff===0?'Heute':diff===1?'Morgen':diff===-1?'Gestern':diff===2?'Übermorgen':diff>0?`in ${diff} Tagen`:`vor ${-diff} Tagen`;
+ $('datum').textContent=fT.format(Date.UTC(y,m-1,d,12));
+ if(document.activeElement!==$('wahl'))$('wahl').value=tag;
+ $('heute').hidden=ist;
+ pWetter(t0,t1,ist);pGez(t0,t1,ist);pSonne();pTage();draw();
+}
+const setze=t=>{if(/^\d{4}-\d\d-\d\d$/.test(t)){tag=t;render();pruefeGezeiten()}};
+
+$('vor').addEventListener('click',()=>setze(plus(tag,-1)));
+$('nach').addEventListener('click',()=>setze(plus(tag,1)));
+$('heute').addEventListener('click',()=>setze(heute()));
+$('wahl').addEventListener('change',e=>setze(e.target.value));
+$('tage').addEventListener('click',e=>{const b=e.target.closest('button[data-tag]');if(b)setze(b.dataset.tag)});
+$('pw').addEventListener('click',e=>{if(e.target.closest('[data-neu]'))ladeWetter()});
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowLeft')setze(plus(tag,-1));if(e.key==='ArrowRight')setze(plus(tag,1))});
+const ro=new ResizeObserver(draw);ro.observe($('bild'));
+setInterval(()=>{const h=heute();if(h!==letzt){if(tag===letzt)tag=h;letzt=h}render();if(!document.hidden)frisch()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();frisch()}});
+
+// Abruf direkt vom Handy: Open-Meteo (Wetter) und Kartverket (Gezeiten); letzter Stand bleibt für unterwegs gespeichert
+const OM='https://api.open-meteo.com/v1/forecast?latitude=60.5986&longitude=5.0910&hourly=temperature_2m,precipitation,precipitation_probability,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant&past_days=1&forecast_days=9&wind_speed_unit=ms&timezone=Europe%2FOslo&timeformat=unixtime';
+const KV=(a,b)=>`https://vannstand.kartverket.no/tideapi.php?tide_request=locationdata&lat=60.5986&lon=5.0910&fromtime=${a}T00:00&totime=${b}T00:00&datatype=tab&refcode=cd&lang=en&tzone=1&dst=1`;
+const ausApi=j=>{const h=j.hourly||{},d=j.daily||{};return {stand:new Date().toISOString(),
+ stunden:{zeit:h.time,temp:h.temperature_2m,code:h.weather_code,regen:h.precipitation,regenwahrsch:h.precipitation_probability,wolken:h.cloud_cover,wind:h.wind_speed_10m,boeen:h.wind_gusts_10m,richtung:h.wind_direction_10m,druck:h.pressure_msl},
+ tage:{zeit:d.time,code:d.weather_code,max:d.temperature_2m_max,min:d.temperature_2m_min,regen:d.precipitation_sum,regenwahrsch:d.precipitation_probability_max,windmax:d.wind_speed_10m_max,boeenmax:d.wind_gusts_10m_max,richtung:d.wind_direction_10m_dominant}}};
+let wLauf=false,gVersuch=0;const gLauf={};
+async function ladeWetter(){
+ if(wLauf)return;wLauf=true;wZeit=Date.now();
+ try{const r=await fetch(OM,{cache:'no-store'});if(!r.ok)throw 0;const w=ausApi(await r.json());if(!Array.isArray(w.stunden.zeit))throw 0;setWetter(w);schreib('wetter',w);wst='ok';offline=false}
+ catch(e){offline=true;if(!meta)wst='fehler'}
+ wLauf=false;render();
+}
+async function ladeGezeiten(a,b,fuer){
+ const k=a+b;if(gLauf[k])return;gLauf[k]=1;if(fuer){gLaed=fuer;render()}else gVersuch=Date.now();
+ try{const r=await fetch(KV(a,b),{cache:'no-store'});if(!r.ok)throw 0;
+  const x=new DOMParser().parseFromString(await r.text(),'text/xml');
+  const neu=[...x.getElementsByTagName('waterlevel')].map(w=>({t:w.getAttribute('time'),cm:Number(w.getAttribute('value')),hw:w.getAttribute('flag')==='high'})).filter(w=>w.t&&ok(w.cm));
+  if(neu.length){const m=new Map();for(const w of [...(lies('gezeiten')||[]),...neu])if(w&&typeof w.t==='string')m.set(w.t,w);
+   const alle=[...m.values()].sort((p,q)=>Date.parse(p.t)-Date.parse(q.t)).slice(-2000);schreib('gezeiten',alle);Tk=norm(alle);misch()}
+  if(!fuer)schreib('gezeitenZeit',Date.now());
+ }catch(e){}
+ delete gLauf[k];if(fuer&&gLaed===fuer)gLaed='';render();
+}
+function pruefeGezeiten(){
+ if(gst==='laden')return;
+ const t0=lokal(tag+'T00:00'),t1=lokal(plus(tag,1)+'T00:00');
+ if(!(T.some(x=>x.e<t0&&x.e>t0-432e5)&&T.some(x=>x.e>=t1&&x.e<t1+432e5)))ladeGezeiten(plus(tag,-1),plus(tag,2),tag);
+}
+function frisch(){
+ if(Date.now()-wZeit>18e5)ladeWetter();
+ if(Date.now()-(lies('gezeitenZeit')||0)>432e5&&Date.now()-gVersuch>18e5)ladeGezeiten(plus(heute(),-1),plus(heute(),15));
+}
+
+{const w=lies('wetter');if(w&&w.stunden){setWetter(w);wst='ok'}}
+Tk=norm(lies('gezeiten'));misch();
+render();frisch();
+fetch('gezeiten.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{Tf=norm(a);gst='ok';misch();render();pruefeGezeiten()}).catch(()=>{gst='fehler';render();pruefeGezeiten()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
