@@ -22,7 +22,8 @@
 --fjord:light-dark(#0f3b5c,#0d2a40);--line:light-dark(#d6e1ea,#1d3244);--card:light-dark(#f1f6fa,#0f1f2c);
 --rot:light-dark(#c0271c,#ff6f5e);--see:light-dark(#1d6a9a,#2f80b3);--seel:light-dark(#0f4c75,#8fcaf0);
 --nacht:light-dark(#1d3d5b,#050d15);--daemm:light-dark(#7499b8,#173550);--tag:light-dark(#d9ebf7,#2a5676);
---sonne:#f0ad1f;--wolke:light-dark(#e4ebf1,#5a6e7f);--mond:light-dark(#8aa0b5,#d3dde6)}
+--sonne:#f0ad1f;--wolke:light-dark(#e4ebf1,#5a6e7f);--mond:light-dark(#8aa0b5,#d3dde6);--knopf:light-dark(#0f3b5c,#1f5f8c)}
+[hidden]{display:none!important}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -86,6 +87,48 @@ footer{padding:18px 0 calc(24px + env(safe-area-inset-bottom));font-size:14px;co
 footer a{color:#fff}
 footer p{margin:0 0 6px;max-width:70ch}
 @media (min-width:900px){.nav{flex-wrap:nowrap}}
+/* Reiter unten */
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.reiter{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.reiter button{position:relative;flex:1;display:grid;justify-items:center;gap:1px;padding:8px 0 7px;border:0;background:none;color:var(--mut);font-size:12px;font-weight:600}
+.reiter button[aria-current=page]{color:var(--seel)}
+.ti{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:3px;left:calc(50% + 7px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--rot);color:#fff;font-size:11px;line-height:19px}
+/* Listen */
+.liste{max-width:720px;padding-top:20px;padding-bottom:28px}
+.lkopf{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
+.liste h2{font-size:26px}
+.liste h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:700;font-size:20px;margin:0}
+.balken{height:8px;border-radius:4px;background:var(--card);overflow:hidden;margin-bottom:12px}
+.balken i{display:block;height:100%;width:0;background:var(--see);transition:width .2s}
+.fertig{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--tag);font-weight:600}
+.cl{list-style:none;margin:0 0 16px;padding:0}
+.cl li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.cl label{flex:1;display:flex;align-items:center;gap:14px;padding:10px 0;min-height:58px;cursor:pointer}
+.cl input{flex:none;-webkit-appearance:none;appearance:none;width:28px;height:28px;margin:0;border:2px solid var(--mut);border-radius:8px;background:var(--bg);display:grid;place-content:center;cursor:pointer}
+.cl input:checked{background:var(--see);border-color:var(--see)}
+.cl input:checked::after{content:"";width:7px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.cl input:disabled{opacity:.5}
+.txt{display:grid;font-size:17px;font-weight:500;line-height:1.3}
+.txt small{font-size:13px;font-weight:400;color:var(--mut)}
+.cl li.an .t{color:var(--mut);text-decoration:line-through}
+.cl li.leer{color:var(--mut);padding:14px 0}
+.bw{display:flex;gap:4px}
+.bw button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.bw button:disabled{opacity:.3}
+.x{flex:none;width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--mut);font-size:17px}
+.neuzeile{display:flex;gap:8px;margin:0 0 12px}
+.neuzeile input{flex:1;height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.neuzeile button,.kn{min-height:48px;padding:0 18px;border-radius:24px;border:0;background:var(--knopf);color:#fff;font-weight:600}
+.kn.zweit{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.vorschl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px;font-size:14px}
+.chip{min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.sync{font-size:13px;color:var(--mut);margin:14px 0 0}
+.gem{margin-top:22px}
+.gem h3{margin-bottom:6px}
+.name{display:grid;gap:4px;margin:12px 0}
+.name input{height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
 </style>
 </head>
 <body>
@@ -100,6 +143,9 @@ footer p{margin:0 0 6px;max-width:70ch}
 <symbol id="s-regen" viewBox="0 0 24 24"><use href="#s-wolke" y="-3" width="24" height="24"/><path d="M9 18l-1.5 3.8M13 18l-1.5 3.8M17 18l-1.5 3.8" style="stroke:var(--see);stroke-width:2;stroke-linecap:round"/></symbol>
 <symbol id="s-schnee" viewBox="0 0 24 24"><use href="#s-wolke" y="-3" width="24" height="24"/><path d="M8 18v3.6M6.2 19.8h3.6M16 18v3.6M14.2 19.8h3.6M12 20v3" style="stroke:var(--see);stroke-width:1.6;stroke-linecap:round"/></symbol>
 <symbol id="s-gewitter" viewBox="0 0 24 24"><use href="#s-wolke" y="-3" width="24" height="24"/><path d="M12.8 15.5l-3.3 4.6h2.6l-1 3.4 3.8-5.1h-2.6l1.2-2.9z" style="fill:var(--sonne)"/></symbol>
+<symbol id="i-wetter" viewBox="0 0 24 24"><path d="M8.5 3.5v1.6M3.5 8.5h1.6M5 5l1.1 1.1M12 5l-1.1 1.1"/><path d="M5.6 10.6a3 3 0 0 1 5.6-2"/><path d="M7.5 20a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17.4 11.6 4.2 4.2 0 0 1 17 20Z"/></symbol>
+<symbol id="i-abreise" viewBox="0 0 24 24"><path d="M9 3.5h6v3H9z"/><path d="M9 5H6.5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H15"/><path d="M8.8 13.2l2.3 2.3 4.4-4.7"/></symbol>
+<symbol id="i-mit" viewBox="0 0 24 24"><path d="M5 8.5h14l-1.2 12H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
 </defs></svg>
 
 <header>
@@ -116,7 +162,7 @@ footer p{margin:0 0 6px;max-width:70ch}
  </div>
 </header>
 
-<main>
+<main id="v-wetter">
  <section class="bild"><div class="w"><svg id="bild" height="250" role="img" aria-label="Tagesverlauf mit Wetter, Tageslicht und Wasserstand"></svg></div></section>
  <section class="tage" id="tagband" hidden><div class="w"><h2>Die nächsten Tage</h2><div class="scroll" id="tage"></div></div></section>
  <div class="w ps">
@@ -126,13 +172,39 @@ footer p{margin:0 0 6px;max-width:70ch}
  </div>
 </main>
 
-<footer>
+<main id="v-abreise" class="w liste" hidden>
+ <div class="lkopf"><h2>Abreise</h2><span class="mut" id="a-zahl"></span></div>
+ <div class="balken" aria-hidden="true"><i id="a-balken"></i></div>
+ <p class="fertig" id="a-fertig" hidden></p>
+ <ul class="cl" id="a-liste"></ul>
+ <form class="neuzeile" id="a-form" hidden><input id="a-neu" maxlength="100" placeholder="Neuer Punkt, z. B. Boot sichern" aria-label="Neuer Punkt" enterkeyhint="done"><button>Hinzufügen</button></form>
+ <div class="knoepfe"><button class="kn" id="a-reset">Neue Abreise: Haken entfernen</button><button class="kn zweit" id="a-bearb">Liste bearbeiten</button></div>
+ <p class="sync" id="a-sync"></p>
+</main>
+
+<main id="v-mit" class="w liste" hidden>
+ <div class="lkopf"><h2>Mitbringen</h2><span class="mut" id="m-zahl"></span></div>
+ <form class="neuzeile" id="m-form"><input id="m-neu" maxlength="100" placeholder="Was fehlt in der Hütte?" aria-label="Was fehlt in der Hütte?" enterkeyhint="done"><button>Hinzufügen</button></form>
+ <ul class="cl" id="m-offen"></ul>
+ <div class="vorschl" id="m-vorschl"></div>
+ <div id="m-erl"></div>
+ <p class="sync" id="m-sync"></p>
+ <section class="p gem" id="m-gem"></section>
+</main>
+
+<footer id="fuss">
  <div class="w">
   <p>Wetter: Vorhersage von <a href="https://open-meteo.com/">Open-Meteo</a> (Modelldaten für eine Rasterzelle von etwa 10 km), beim Öffnen und danach alle 30 Minuten abgerufen. Ohne Netz zeigt die App den letzten Stand.</p>
   <p>Gezeiten: Vorhersage von <a href="https://www.kartverket.no/til-sjos/se-havniva">Kartverket</a>, Bezugspegel Bergen (Faktor 1,01), Höhen in cm über Seekartennull. Ohne Windstau und Luftdruckeffekt. Bis Januar 2028 auch ohne Netz verfügbar.</p>
   <p>Sonne und Mond: auf dem Gerät berechnet, auf etwa eine Minute genau.</p>
  </div>
 </footer>
+
+<nav class="reiter" aria-label="Bereiche">
+ <button data-v="wetter"><svg class="ti" aria-hidden="true"><use href="#i-wetter"/></svg>Wetter</button>
+ <button data-v="abreise"><svg class="ti" aria-hidden="true"><use href="#i-abreise"/></svg>Abreise</button>
+ <button data-v="mit"><svg class="ti" aria-hidden="true"><use href="#i-mit"/></svg>Mitbringen<span class="badge" id="r-zahl" hidden></span></button>
+</nav>
 
 <script>
 {
@@ -332,7 +404,7 @@ $('heute').addEventListener('click',()=>setze(heute()));
 $('wahl').addEventListener('change',e=>setze(e.target.value));
 $('tage').addEventListener('click',e=>{const b=e.target.closest('button[data-tag]');if(b)setze(b.dataset.tag)});
 $('pw').addEventListener('click',e=>{if(e.target.closest('[data-neu]'))ladeWetter()});
-addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowLeft')setze(plus(tag,-1));if(e.key==='ArrowRight')setze(plus(tag,1))});
+addEventListener('keydown',e=>{if(ansicht!=='wetter'||e.target.matches('input'))return;if(e.key==='ArrowLeft')setze(plus(tag,-1));if(e.key==='ArrowRight')setze(plus(tag,1))});
 const ro=new ResizeObserver(draw);ro.observe($('bild'));
 setInterval(()=>{const h=heute();if(h!==letzt){if(tag===letzt)tag=h;letzt=h}render();if(!document.hidden)frisch()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();frisch()}});
@@ -376,6 +448,206 @@ Tk=norm(lies('gezeiten'));misch();
 render();frisch();
 fetch('gezeiten.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{Tf=norm(a);gst='ok';misch();render();pruefeGezeiten()}).catch(()=>{gst='fehler';render();pruefeGezeiten()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+// ---------- Listen: Abreise-Checkliste und Mitbringliste ----------
+// Gemeinsame Ablage: Firebase Realtime Database (kostenlos), Regeln in firebase-regeln.json.
+// Adresse hier eintragen, z. B. 'https://huette-liste-default-rtdb.europe-west1.firebasedatabase.app'.
+// Leer: Die Listen werden nur auf dem jeweiligen Gerät gespeichert.
+const DB_ADRESSE='https://huette-liste-default-rtdb.europe-west1.firebasedatabase.app';
+const DB=String(lies('db')||DB_ADRESSE).trim().replace(/\/+$/,'');
+const STANDARD=['Lebensmittel aus dem Kühlschrank mitnehmen','Kühlschrank ausschalten, Tür offen lassen','Ofen aus','Gas abstellen','Wasser abstellen','Fenster schließen','Müll mitnehmen','Sicherungen rausnehmen','Terrassentür abschließen','Haustür abschließen'];
+const VORSCHLAG=['Toilettenpapier','Küchenrolle','Lappen','Spülmittel','Schwämme','Müllbeutel','Handseife','Streichhölzer','Kerzen','Batterien'];
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+const neueListe=()=>({angelegt:Date.now(),einkauf:{},abreise:{punkte:Object.fromEntries(STANDARD.map((t,i)=>['p'+(i+1),{t,n:i+1}])),haken:{}}});
+const ordne=x=>{if(!x||typeof x!=='object')return neueListe();const a=obj(x.abreise);return {angelegt:ok(x.angelegt)?x.angelegt:Date.now(),einkauf:obj(x.einkauf),abreise:{punkte:obj(a.punkte),haken:obj(a.haken)}}};
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const ZEI='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+const neuerCode=()=>[...crypto.getRandomValues(new Uint8Array(20))].map(b=>ZEI[b%ZEI.length]).join('');
+const fK=new Intl.DateTimeFormat('de-DE',{timeZone:TZ,weekday:'short',day:'numeric',month:'numeric'});
+const wann=t=>!ok(t)?'':fI.format(new Date(t))===heute()?'heute '+uhr(t):fK.format(new Date(t));
+let L=ordne(lies('listen')),Q=Array.isArray(lies('ausstehend'))?lies('ausstehend'):[],CODE=lies('code')||'',NAME=lies('name')||'';
+let ansicht='wetter',bearb=false,sLauf=false,sFehler='',sZeit=lies('syncZeit')||0,gLaeuft=false;
+const geteilt=()=>!!(DB&&CODE);
+const url=p=>`${DB}/listen/${CODE}${p?'/'+p:''}.json`;
+const punkte=()=>Object.entries(obj(L.abreise.punkte)).filter(([,x])=>x&&typeof x.t==='string').sort((a,b)=>(+a[1].n||0)-(+b[1].n||0)||(a[0]<b[0]?-1:1));
+const eintraege=()=>Object.entries(obj(L.einkauf)).filter(([,x])=>x&&typeof x.t==='string');
+
+// Änderung sofort lokal anwenden; bei gemeinsamer Liste zusätzlich in die Warteschlange für die Datenbank
+function anwenden(o,m,p,w){
+ const k=p.split('/'),z0=k.pop();let z=o;
+ for(const s of k){if(!z[s]||typeof z[s]!=='object')z[s]={};z=z[s]}
+ if(m==='DELETE'||w==null)delete z[z0];
+ else if(m==='PATCH'){const n={...obj(z[z0])};for(const [a,b] of Object.entries(w))if(b==null)delete n[a];else n[a]=b;z[z0]=n}
+ else z[z0]=w;
+}
+function aendern(m,p,w){
+ anwenden(L,m,p,w);L=ordne(L);schreib('listen',L);
+ if(geteilt()){Q.push({m,p,w});schreib('ausstehend',Q);abgleich()}
+ zeichne();
+}
+async function abgleich(){
+ if(!geteilt()||sLauf)return;sLauf=true;let fehler='';const c=CODE;
+ try{
+  while(Q.length){
+   const a=Q[0];let r;
+   try{r=await fetch(url(a.p),{method:a.m,body:a.m==='DELETE'?undefined:JSON.stringify(a.w)})}catch(e){throw 'netz'}
+   if(r.status>=500)throw 'netz';
+   if(!r.ok)fehler='abgelehnt';
+   Q.shift();schreib('ausstehend',Q);
+  }
+  let r;try{r=await fetch(url(''),{cache:'no-store'})}catch(e){throw 'netz'}
+  if(!r.ok)throw r.status===401||r.status===403?'zugriff':'netz';
+  const j=await r.json();
+  if(c!==CODE){}
+  else if(j===null)fehler='weg';
+  else{L=ordne(j);for(const a of Q)anwenden(L,a.m,a.p,a.w);L=ordne(L);schreib('listen',L);sZeit=Date.now();schreib('syncZeit',sZeit)}
+ }catch(e){fehler=typeof e==='string'?e:'netz'}
+ sFehler=fehler;sLauf=false;zeichne();
+ if(Q.length&&!sFehler)abgleich();
+}
+async function verbinden(c,neu){
+ c=String(c||'').trim();
+ if(!DB){alert('Für die gemeinsame Liste ist noch keine Datenbank eingetragen.');return}
+ if(!/^[A-Za-z0-9]{16,40}$/.test(c)){alert('Dieser Code ist ungültig. Er besteht aus 20 Buchstaben und Ziffern.');return}
+ if(gLaeuft)return;gLaeuft=true;
+ try{
+  const u=`${DB}/listen/${c}.json`;
+  if(neu){const r=await fetch(u,{method:'PUT',body:JSON.stringify(L)}).catch(()=>{throw 'netz'});if(!r.ok)throw r.status;Q=[]}
+  else{
+   const r=await fetch(u,{cache:'no-store'}).catch(()=>{throw 'netz'});if(!r.ok)throw r.status;
+   const j=await r.json();
+   if(j===null){alert('Unter diesem Code gibt es keine Liste. Bitte den Code prüfen.');return}
+   // offene Einträge dieses Geräts in die gemeinsame Liste übernehmen
+   const alt=L.einkauf;L=ordne(j);Q=[];
+   const da=new Set(Object.values(L.einkauf).filter(x=>x&&!x.ok&&typeof x.t==='string').map(x=>x.t.toLowerCase()));
+   for(const [id,x] of Object.entries(alt))if(x&&!x.ok&&typeof x.t==='string'&&!da.has(x.t.toLowerCase())&&!L.einkauf[id])Q.push({m:'PUT',p:'einkauf/'+id,w:x});
+   for(const a of Q)anwenden(L,a.m,a.p,a.w);
+   L=ordne(L);
+  }
+  CODE=c;sFehler='';sZeit=Date.now();
+  schreib('code',c);schreib('listen',L);schreib('ausstehend',Q);schreib('syncZeit',sZeit);
+  zeichneGem();zeichne();abgleich();
+  if(!NAME&&$('g-name'))$('g-name').focus();
+ }catch(e){alert(e===401||e===403?'Die Datenbank hat den Zugriff verweigert. Sind die Regeln eingetragen?':'Keine Verbindung. Bitte mit Netz noch einmal versuchen.')}
+ finally{gLaeuft=false}
+}
+function trennen(){
+ if(!confirm('Verbindung zur gemeinsamen Liste trennen? Die Einträge bleiben auf diesem Gerät, werden aber nicht mehr abgeglichen. Zum erneuten Verbinden brauchst du den Code aus der Einladung.'))return;
+ CODE='';Q=[];sFehler='';schreib('code','');schreib('ausstehend',Q);zeichneGem();zeichne();
+}
+async function teilen(){
+ const link=location.origin+location.pathname+'#liste='+CODE;
+ const text=`Unsere gemeinsame Hüttenliste (Mitbringen und Abreise). Link öffnen – oder, wenn die App schon auf dem Home-Bildschirm ist, dort unter „Mitbringen“ → „Mit Code verbinden“ diesen Code eingeben: ${CODE}`;
+ if(navigator.share){try{await navigator.share({title:'Hüttenliste',text,url:link});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text+'\n'+link);alert('Die Einladung ist kopiert und kann jetzt in eine Nachricht eingefügt werden.')}catch(e){prompt('Einladung zum Kopieren:',text+' '+link)}
+}
+
+function syncText(){
+ if(!geteilt())return 'Nur auf diesem Gerät gespeichert.';
+ const q=Q.length?` ${Q.length===1?'Eine Änderung wartet':Q.length+' Änderungen warten'} auf Übertragung.`:'';
+ const t={netz:'Gemeinsame Liste · keine Verbindung, letzter Stand.',zugriff:'Gemeinsame Liste · Zugriff verweigert, Regeln der Datenbank prüfen.',weg:'Gemeinsame Liste nicht gefunden. Code prüfen und neu verbinden.',abgelehnt:'Gemeinsame Liste · eine Änderung wurde von der Datenbank abgelehnt.'}[sFehler];
+ return (t||`Gemeinsame Liste · abgeglichen ${wann(sZeit)}.`)+q;
+}
+function zeichneAbreise(){
+ const P=punkte(),Hk=obj(L.abreise.haken),fertig=P.filter(([id])=>Hk[id]).length,alle=P.length>0&&fertig===P.length;
+ $('a-zahl').textContent=P.length?`${fertig} von ${P.length} erledigt`:'';
+ $('a-balken').style.width=(P.length?fertig/P.length*100:0)+'%';
+ $('a-fertig').hidden=!alle||bearb;
+ if(alle)$('a-fertig').textContent=`Alles erledigt, zuletzt ${wann(Math.max(...P.map(([id])=>+Hk[id].z||0)))}. Gute Heimreise!`;
+ $('a-liste').innerHTML=P.map(([id,x],i)=>{const h=Hk[id],e=esc(id);
+  return `<li class="${h?'an':''}"><label><input type="checkbox" data-id="${e}"${h?' checked':''}${bearb?' disabled':''}><span class="txt"><span class="t">${esc(x.t)}</span>${h?`<small>${esc([h.von,wann(h.z)].filter(Boolean).join(', '))}</small>`:''}</span></label>${bearb?`<span class="bw"><button data-a="hoch" data-id="${e}" aria-label="Nach oben"${i?'':' disabled'}>↑</button><button data-a="runter" data-id="${e}" aria-label="Nach unten"${i<P.length-1?'':' disabled'}>↓</button><button data-a="umbenennen" data-id="${e}" aria-label="Umbenennen">✎</button><button data-a="weg" data-id="${e}" aria-label="Löschen">✕</button></span>`:''}</li>`}).join('')||'<li class="leer">Noch keine Punkte. Über „Liste bearbeiten“ hinzufügen.</li>';
+ $('a-form').hidden=!bearb;
+ $('a-bearb').textContent=bearb?'Fertig':'Liste bearbeiten';
+ $('a-reset').hidden=bearb||!fertig;
+}
+function zeichneMit(){
+ const E=eintraege(),offen=E.filter(([,x])=>!x.ok).sort((a,b)=>(+b[1].z||0)-(+a[1].z||0)),erl=E.filter(([,x])=>x.ok).sort((a,b)=>(+b[1].okZ||0)-(+a[1].okZ||0));
+ $('m-zahl').textContent=offen.length?`${offen.length} offen`:'';
+ $('r-zahl').hidden=!offen.length;$('r-zahl').textContent=offen.length;
+ const li=([id,x])=>{const e=esc(id),k=x.ok?'erledigt'+(x.okVon?' von '+x.okVon:'')+(x.okZ?', '+wann(x.okZ):''):[x.von,wann(x.z)].filter(Boolean).join(', ');
+  return `<li class="${x.ok?'an':''}"><label><input type="checkbox" data-id="${e}"${x.ok?' checked':''}><span class="txt"><span class="t">${esc(x.t)}</span><small>${esc(k)}</small></span></label><button class="x" data-weg="${e}" aria-label="${esc(x.t)} löschen">✕</button></li>`};
+ $('m-offen').innerHTML=offen.map(li).join('')||`<li class="leer">${E.length?'Alles erledigt.':'Die Liste ist leer.'} Fehlt etwas in der Hütte? Oben eintragen.</li>`;
+ $('m-erl').innerHTML=erl.length?`<div class="lkopf"><h3>Erledigt</h3><button class="kn zweit" data-leeren>Erledigte entfernen</button></div><ul class="cl">${erl.map(li).join('')}</ul>`:'';
+ const da=new Set(offen.map(([,x])=>x.t.toLowerCase())),v=new Map();
+ for(const t of [...(lies('verlauf')||[]),...VORSCHLAG])if(typeof t==='string'&&!da.has(t.toLowerCase())&&!v.has(t.toLowerCase()))v.set(t.toLowerCase(),t);
+ $('m-vorschl').innerHTML=v.size?`<span class="mut">Oft gebraucht:</span>${[...v.values()].slice(0,6).map(t=>`<button class="chip" data-vor="${esc(t)}">+ ${esc(t)}</button>`).join('')}`:'';
+}
+function zeichneGem(){
+ const el=$('m-gem');
+ if(!DB){el.innerHTML=`<h3>Gemeinsam nutzen</h3><p class="hin">Die Listen sind bisher nur auf diesem Gerät gespeichert. Damit mehrere Personen dieselbe Liste sehen und abhaken, muss einmalig eine kostenlose Datenbank eingetragen werden.</p>`;return}
+ if(!CODE){el.innerHTML=`<h3>Gemeinsam nutzen</h3><p class="hin">Die Listen sind bisher nur auf diesem Gerät gespeichert. Lege eine gemeinsame Liste an und lade andere ein, oder verbinde dich mit dem Code aus einer Einladung.</p>
+  <div class="knoepfe"><button class="kn" data-g="anlegen">Gemeinsame Liste anlegen</button><button class="kn zweit" data-g="code">Mit Code verbinden</button></div>
+  <form class="neuzeile" id="g-form" hidden><input id="g-code" placeholder="Code aus der Einladung" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Code aus der Einladung"><button>Verbinden</button></form>`;return}
+ el.innerHTML=`<h3>Gemeinsame Liste</h3><p class="hin">Mitbringliste und Abreise-Checkliste werden mit allen geteilt, die den Code haben.</p>
+ <label class="name">Dein Name <span class="mut">(sehen die anderen bei deinen Einträgen und Haken)</span><input id="g-name" maxlength="30" autocomplete="given-name" value="${esc(NAME)}"></label>
+ <div class="knoepfe"><button class="kn" data-g="teilen">Andere einladen</button><button class="kn zweit" data-g="trennen">Verbindung trennen</button></div>`;
+}
+function zeichne(){zeichneAbreise();zeichneMit();const s=syncText();$('a-sync').textContent=s;$('m-sync').textContent=s}
+function zeige(v){
+ ansicht=['wetter','abreise','mit'].includes(v)?v:'wetter';schreib('ansicht',ansicht);
+ $('v-wetter').hidden=$('fuss').hidden=document.querySelector('header .nav').hidden=ansicht!=='wetter';
+ $('v-abreise').hidden=ansicht!=='abreise';$('v-mit').hidden=ansicht!=='mit';
+ for(const b of document.querySelectorAll('.reiter button'))if(b.dataset.v===ansicht)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+ scrollTo(0,0);
+ if(ansicht==='wetter')render();else abgleich();
+}
+function hinzu(t){
+ t=String(t||'').trim().replace(/\s+/g,' ').slice(0,100);if(!t)return;
+ const g=eintraege().find(([,x])=>x.t.toLowerCase()===t.toLowerCase());
+ if(g&&g[1].ok)aendern('PATCH','einkauf/'+g[0],{ok:null,okVon:null,okZ:null,z:Date.now(),von:NAME||null});
+ else if(!g){const w={t,z:Date.now()};if(NAME)w.von=NAME;aendern('PUT','einkauf/'+nid(),w)}
+ schreib('verlauf',[t,...(lies('verlauf')||[]).filter(x=>typeof x==='string'&&x.toLowerCase()!==t.toLowerCase())].slice(0,20));
+ zeichneMit();
+}
+function gemAktion(a){
+ if(a==='anlegen'){if(confirm('Gemeinsame Liste anlegen? Die Einträge dieses Geräts werden übernommen. Danach kannst du andere einladen.'))verbinden(neuerCode(),true)}
+ else if(a==='code'){$('g-form').hidden=false;$('g-code').focus()}
+ else if(a==='teilen')teilen();
+ else if(a==='trennen')trennen();
+}
+
+document.querySelector('.reiter').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)zeige(b.dataset.v)});
+$('a-liste').addEventListener('change',e=>{const c=e.target.closest('input[data-id]');if(!c)return;const id=c.dataset.id;
+ if(c.checked){const w={z:Date.now()};if(NAME)w.von=NAME;aendern('PUT','abreise/haken/'+id,w)}else aendern('DELETE','abreise/haken/'+id)});
+$('a-liste').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-a]');if(!b)return;
+ const P=punkte(),i=P.findIndex(([k])=>k===b.dataset.id);if(i<0)return;const [id,x]=P[i],a=b.dataset.a;
+ if(a==='hoch'||a==='runter'){const j=a==='hoch'?i-1:i+1;if(j<0||j>=P.length)return;[P[i],P[j]]=[P[j],P[i]];
+  P.forEach(([k,y],n)=>{if(y.n!==n+1)aendern('PATCH','abreise/punkte/'+k,{n:n+1})});
+  const f=document.querySelector(`#a-liste button[data-a="${a}"][data-id="${CSS.escape(id)}"]`);if(f&&!f.disabled)f.focus()}
+ else if(a==='umbenennen'){const t=prompt('Punkt umbenennen:',x.t);if(t&&t.trim())aendern('PATCH','abreise/punkte/'+id,{t:t.trim().slice(0,100)})}
+ else if(confirm(`„${x.t}“ aus der Checkliste löschen?`)){aendern('DELETE','abreise/punkte/'+id);if(obj(L.abreise.haken)[id])aendern('DELETE','abreise/haken/'+id)}
+});
+$('a-form').addEventListener('submit',e=>{e.preventDefault();const t=$('a-neu').value.trim().replace(/\s+/g,' ').slice(0,100);if(!t)return;
+ const P=punkte();aendern('PUT','abreise/punkte/'+nid(),{t,n:P.length?Math.max(...P.map(([,x])=>+x.n||0))+1:1});$('a-neu').value=''});
+$('a-bearb').addEventListener('click',()=>{bearb=!bearb;zeichne()});
+$('a-reset').addEventListener('click',()=>{if(confirm('Alle Haken entfernen und mit einer neuen Abreise beginnen?'+(geteilt()?' Das gilt für alle, die die Liste teilen.':'')))aendern('DELETE','abreise/haken')});
+$('m-form').addEventListener('submit',e=>{e.preventDefault();hinzu($('m-neu').value);$('m-neu').value=''});
+$('v-mit').addEventListener('change',e=>{const c=e.target.closest('.cl input[data-id]');if(!c)return;const id=c.dataset.id;
+ aendern('PATCH','einkauf/'+id,c.checked?{ok:true,okZ:Date.now(),okVon:NAME||null}:{ok:null,okVon:null,okZ:null})});
+$('v-mit').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.vor!=null)hinzu(b.dataset.vor);
+ else if(b.dataset.weg!=null)aendern('DELETE','einkauf/'+b.dataset.weg);
+ else if(b.hasAttribute('data-leeren')){if(confirm('Alle erledigten Einträge entfernen?'))for(const [id] of eintraege().filter(([,x])=>x.ok))aendern('DELETE','einkauf/'+id)}
+ else if(b.dataset.g)gemAktion(b.dataset.g);
+});
+$('m-gem').addEventListener('submit',e=>{e.preventDefault();verbinden($('g-code').value,false)});
+$('m-gem').addEventListener('input',e=>{if(e.target.id==='g-name'){NAME=e.target.value.trim().slice(0,30);schreib('name',NAME)}});
+setInterval(()=>{if(!document.hidden&&ansicht!=='wetter')abgleich()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)abgleich()});
+addEventListener('online',()=>abgleich());
+
+// Einladungslink: …/#liste=CODE
+function ausLink(start){
+ const m=location.hash.match(/liste=([A-Za-z0-9]{16,40})/);
+ if(m)history.replaceState(null,'',location.pathname+location.search);
+ if(m||start)zeige(m?'mit':lies('ansicht'));
+ if(m&&m[1]!==CODE){if(!DB)alert('Für die gemeinsame Liste ist in dieser App noch keine Datenbank eingetragen.');
+  else if(confirm(CODE?'Mit dieser gemeinsamen Hüttenliste verbinden? Die bisherige Verbindung wird ersetzt.':'Mit der gemeinsamen Hüttenliste verbinden?'))verbinden(m[1],false)}
+}
+addEventListener('hashchange',()=>ausLink(false));
+zeichneGem();zeichne();ausLink(true);abgleich();
 }
 </script>
 </body>

@@ -1,6 +1,6 @@
 // Offline-Speicher der Hüttenwetter-App: eigene Dateien zuerst aus dem Netz, sonst aus dem Speicher.
 // Wetter und Gezeiten (fremde Server) laufen nicht hierüber; ihr letzter Stand liegt im localStorage.
-const C = 'huettenwetter-v1';
+const C = 'huettenwetter-v2';
 const DATEIEN = ['./', 'index.html', 'gezeiten.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
