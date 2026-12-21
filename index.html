@@ -129,6 +129,38 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .gem h3{margin-bottom:6px}
 .name{display:grid;gap:4px;margin:12px 0}
 .name input{height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+/* Kalender */
+.kmon{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 8px}
+.kmon b{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-size:21px;font-weight:700}
+.pf2{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:22px;line-height:1}
+.kgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-bottom:14px}
+.kgrid .wt{font-size:12px;font-weight:600;color:var(--mut);text-align:center;padding:4px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kgrid button{min-height:66px;padding:3px 0 4px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;gap:2px;align-items:stretch;text-align:left;font-size:13px}
+.kgrid button.we{background:var(--card)}
+.kgrid .nr{padding:0 5px;align-self:flex-start;line-height:20px;min-width:22px;text-align:center}
+.kgrid .aus .nr{color:var(--mut)}
+.kgrid .heu .nr{background:var(--rot);color:#fff;border-radius:10px;margin-left:2px}
+.kgrid button.gew{box-shadow:inset 0 0 0 2px var(--see)}
+.bar{height:17px;font-size:11px;line-height:17px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;padding:0 3px}
+.bar.a{margin-left:3px;border-radius:9px 0 0 9px}
+.bar.e{margin-right:3px;border-radius:0 9px 9px 0}
+.bar.a.e{border-radius:9px}
+.bar.leer{background:none}
+.mehr{font-size:11px;color:var(--mut);padding:0 4px}
+.ktag{margin-bottom:14px}
+.kl{list-style:none;margin:8px 0 14px;padding:0}
+.kl li{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.kl li.leer{color:var(--mut)}
+.punkt{flex:none;width:14px;height:14px;border-radius:50%;margin-top:5px}
+.kt{flex:1;line-height:1.4}
+.da{color:var(--see);font-weight:600}
+.kform{display:grid;gap:10px;margin-bottom:16px}
+.kform h3{margin:0}
+.kform label{display:grid;gap:4px;font-weight:500}
+.kform input{height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%}
+.kform input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-height:46px;line-height:44px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details summary{cursor:pointer;color:var(--mut);padding:8px 0}
 </style>
 </head>
 <body>
@@ -145,6 +177,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <symbol id="s-gewitter" viewBox="0 0 24 24"><use href="#s-wolke" y="-3" width="24" height="24"/><path d="M12.8 15.5l-3.3 4.6h2.6l-1 3.4 3.8-5.1h-2.6l1.2-2.9z" style="fill:var(--sonne)"/></symbol>
 <symbol id="i-wetter" viewBox="0 0 24 24"><path d="M8.5 3.5v1.6M3.5 8.5h1.6M5 5l1.1 1.1M12 5l-1.1 1.1"/><path d="M5.6 10.6a3 3 0 0 1 5.6-2"/><path d="M7.5 20a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17.4 11.6 4.2 4.2 0 0 1 17 20Z"/></symbol>
 <symbol id="i-abreise" viewBox="0 0 24 24"><path d="M9 3.5h6v3H9z"/><path d="M9 5H6.5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H15"/><path d="M8.8 13.2l2.3 2.3 4.4-4.7"/></symbol>
+<symbol id="i-kal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8 14h2M14 14h2M8 17h2"/></symbol>
 <symbol id="i-mit" viewBox="0 0 24 24"><path d="M5 8.5h14l-1.2 12H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
 </defs></svg>
 
@@ -170,6 +203,25 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   <section class="p" id="pg"><h2>Gezeiten</h2><p class="hin">Gezeiten werden geladen …</p></section>
   <section class="p" id="ps"><h2>Sonne</h2></section>
  </div>
+</main>
+
+<main id="v-kal" class="w liste" hidden>
+ <div class="lkopf"><h2>Kalender</h2><button class="kn" id="k-neu">+ Aufenthalt</button></div>
+ <div class="kmon"><button class="pf2" id="k-vor" aria-label="Voriger Monat">‹</button><b id="k-titel"></b><button class="pf2" id="k-nach" aria-label="Nächster Monat">›</button></div>
+ <div class="kgrid" id="k-grid"></div>
+ <div id="k-tag"></div>
+ <form class="p kform" id="k-form" hidden>
+  <h3 id="k-ftitel">Aufenthalt eintragen</h3>
+  <label>Wer<input id="k-wer" maxlength="40" placeholder="z. B. Anna oder Familie Berg" autocomplete="off"></label>
+  <div class="zwei"><label>Anreise<input type="date" id="k-von"></label><label>Abreise<input type="date" id="k-bis"></label></div>
+  <label>Notiz <span class="mut" style="font-weight:400">(freiwillig)</span><input id="k-notiz" maxlength="120" placeholder="z. B. mit Boot, zum Angeln"></label>
+  <p class="hin" id="k-info"></p>
+  <div class="knoepfe" style="margin:0"><button class="kn">Speichern</button><button type="button" class="kn zweit" id="k-abbr">Abbrechen</button><button type="button" class="kn zweit" id="k-loesch" hidden>Löschen</button></div>
+ </form>
+ <h3>Wer kommt wann</h3>
+ <ul class="kl" id="k-liste"></ul>
+ <details id="k-frueher" hidden><summary>Frühere Aufenthalte</summary><ul class="kl" id="k-alt"></ul></details>
+ <p class="sync" id="k-sync"></p>
 </main>
 
 <main id="v-abreise" class="w liste" hidden>
@@ -202,8 +254,9 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 
 <nav class="reiter" aria-label="Bereiche">
  <button data-v="wetter"><svg class="ti" aria-hidden="true"><use href="#i-wetter"/></svg>Wetter</button>
- <button data-v="abreise"><svg class="ti" aria-hidden="true"><use href="#i-abreise"/></svg>Abreise</button>
+ <button data-v="kal"><svg class="ti" aria-hidden="true"><use href="#i-kal"/></svg>Kalender</button>
  <button data-v="mit"><svg class="ti" aria-hidden="true"><use href="#i-mit"/></svg>Mitbringen<span class="badge" id="r-zahl" hidden></span></button>
+ <button data-v="abreise"><svg class="ti" aria-hidden="true"><use href="#i-abreise"/></svg>Abreise</button>
 </nav>
 
 <script>
@@ -458,8 +511,8 @@ const DB=String(lies('db')||DB_ADRESSE).trim().replace(/\/+$/,'');
 const STANDARD=['Lebensmittel aus dem Kühlschrank mitnehmen','Kühlschrank ausschalten, Tür offen lassen','Ofen aus','Gas abstellen','Wasser abstellen','Fenster schließen','Müll mitnehmen','Sicherungen rausnehmen','Terrassentür abschließen','Haustür abschließen'];
 const VORSCHLAG=['Toilettenpapier','Küchenrolle','Lappen','Spülmittel','Schwämme','Müllbeutel','Handseife','Streichhölzer','Kerzen','Batterien'];
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
-const neueListe=()=>({angelegt:Date.now(),einkauf:{},abreise:{punkte:Object.fromEntries(STANDARD.map((t,i)=>['p'+(i+1),{t,n:i+1}])),haken:{}}});
-const ordne=x=>{if(!x||typeof x!=='object')return neueListe();const a=obj(x.abreise);return {angelegt:ok(x.angelegt)?x.angelegt:Date.now(),einkauf:obj(x.einkauf),abreise:{punkte:obj(a.punkte),haken:obj(a.haken)}}};
+const neueListe=()=>({angelegt:Date.now(),einkauf:{},aufenthalte:{},abreise:{punkte:Object.fromEntries(STANDARD.map((t,i)=>['p'+(i+1),{t,n:i+1}])),haken:{}}});
+const ordne=x=>{if(!x||typeof x!=='object')return neueListe();const a=obj(x.abreise);return {angelegt:ok(x.angelegt)?x.angelegt:Date.now(),einkauf:obj(x.einkauf),aufenthalte:obj(x.aufenthalte),abreise:{punkte:obj(a.punkte),haken:obj(a.haken)}}};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const ZEI='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
 const neuerCode=()=>[...crypto.getRandomValues(new Uint8Array(20))].map(b=>ZEI[b%ZEI.length]).join('');
@@ -518,9 +571,10 @@ async function verbinden(c,neu){
    const j=await r.json();
    if(j===null){alert('Unter diesem Code gibt es keine Liste. Bitte den Code prüfen.');return}
    // offene Einträge dieses Geräts in die gemeinsame Liste übernehmen
-   const alt=L.einkauf;L=ordne(j);Q=[];
+   const alt=L.einkauf,altA=L.aufenthalte;L=ordne(j);Q=[];
    const da=new Set(Object.values(L.einkauf).filter(x=>x&&!x.ok&&typeof x.t==='string').map(x=>x.t.toLowerCase()));
    for(const [id,x] of Object.entries(alt))if(x&&!x.ok&&typeof x.t==='string'&&!da.has(x.t.toLowerCase())&&!L.einkauf[id])Q.push({m:'PUT',p:'einkauf/'+id,w:x});
+   for(const [id,x] of Object.entries(obj(altA)))if(x&&typeof x.wer==='string'&&!L.aufenthalte[id])Q.push({m:'PUT',p:'aufenthalte/'+id,w:x});
    for(const a of Q)anwenden(L,a.m,a.p,a.w);
    L=ordne(L);
   }
@@ -537,13 +591,13 @@ function trennen(){
 }
 async function teilen(){
  const link=location.origin+location.pathname+'#liste='+CODE;
- const text=`Unsere gemeinsame Hüttenliste (Mitbringen und Abreise). Link öffnen – oder, wenn die App schon auf dem Home-Bildschirm ist, dort unter „Mitbringen“ → „Mit Code verbinden“ diesen Code eingeben: ${CODE}`;
+ const text=`Unsere gemeinsame Hüttenliste (Kalender, Mitbringen und Abreise). Link öffnen – oder, wenn die App schon auf dem Home-Bildschirm ist, dort unter „Mitbringen“ → „Mit Code verbinden“ diesen Code eingeben: ${CODE}`;
  if(navigator.share){try{await navigator.share({title:'Hüttenliste',text,url:link});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text+'\n'+link);alert('Die Einladung ist kopiert und kann jetzt in eine Nachricht eingefügt werden.')}catch(e){prompt('Einladung zum Kopieren:',text+' '+link)}
 }
 
-function syncText(){
- if(!geteilt())return 'Nur auf diesem Gerät gespeichert.';
+function syncText(hier){
+ if(!geteilt())return 'Nur auf diesem Gerät gespeichert.'+(hier?'':' Gemeinsam nutzen: im Reiter „Mitbringen“ ganz unten.');
  const q=Q.length?` ${Q.length===1?'Eine Änderung wartet':Q.length+' Änderungen warten'} auf Übertragung.`:'';
  const t={netz:'Gemeinsame Liste · keine Verbindung, letzter Stand.',zugriff:'Gemeinsame Liste · Zugriff verweigert, Regeln der Datenbank prüfen.',weg:'Gemeinsame Liste nicht gefunden. Code prüfen und neu verbinden.',abgelehnt:'Gemeinsame Liste · eine Änderung wurde von der Datenbank abgelehnt.'}[sFehler];
  return (t||`Gemeinsame Liste · abgeglichen ${wann(sZeit)}.`)+q;
@@ -578,15 +632,93 @@ function zeichneGem(){
  if(!CODE){el.innerHTML=`<h3>Gemeinsam nutzen</h3><p class="hin">Die Listen sind bisher nur auf diesem Gerät gespeichert. Lege eine gemeinsame Liste an und lade andere ein, oder verbinde dich mit dem Code aus einer Einladung.</p>
   <div class="knoepfe"><button class="kn" data-g="anlegen">Gemeinsame Liste anlegen</button><button class="kn zweit" data-g="code">Mit Code verbinden</button></div>
   <form class="neuzeile" id="g-form" hidden><input id="g-code" placeholder="Code aus der Einladung" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Code aus der Einladung"><button>Verbinden</button></form>`;return}
- el.innerHTML=`<h3>Gemeinsame Liste</h3><p class="hin">Mitbringliste und Abreise-Checkliste werden mit allen geteilt, die den Code haben.</p>
+ el.innerHTML=`<h3>Gemeinsame Liste</h3><p class="hin">Kalender, Mitbringliste und Abreise-Checkliste werden mit allen geteilt, die den Code haben.</p>
  <label class="name">Dein Name <span class="mut">(sehen die anderen bei deinen Einträgen und Haken)</span><input id="g-name" maxlength="30" autocomplete="given-name" value="${esc(NAME)}"></label>
  <div class="knoepfe"><button class="kn" data-g="teilen">Andere einladen</button><button class="kn zweit" data-g="trennen">Verbindung trennen</button></div>`;
 }
-function zeichne(){zeichneAbreise();zeichneMit();const s=syncText();$('a-sync').textContent=s;$('m-sync').textContent=s}
+// ---------- Kalender: wer ist wann in der Hütte ----------
+const FARBEN=['#1d6a9a','#c4501b','#2e7d4f','#8a3fa0','#a8324f','#5b6b1e','#0f7a7a','#7a5230'];
+const farbe=n=>{let h=0;for(const c of String(n).trim().toLowerCase())h=(h*31+c.charCodeAt(0))>>>0;return FARBEN[h%FARBEN.length]};
+const fMon=new Intl.DateTimeFormat('de-DE',{timeZone:'UTC',month:'long',year:'numeric'});
+const fLang=new Intl.DateTimeFormat('de-DE',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'});
+const ISO=/^\d{4}-\d\d-\d\d$/;
+const utc=s=>{const [y,m,d]=teile(s);return Date.UTC(y,m-1,d)};
+const naechte=(a,b)=>Math.round((utc(b)-utc(a))/864e5);
+const kd=s=>kurz(s)+(s.slice(0,4)!==heute().slice(0,4)?s.slice(0,4):'');
+const nWort=n=>n===0?'Tagesbesuch':n===1?'1 Nacht':n+' Nächte';
+let kMonat=heute().slice(0,7),kTag='',kEdit=null;
+const aufenthalte=()=>Object.entries(obj(L.aufenthalte)).filter(([,x])=>x&&typeof x.wer==='string'&&ISO.test(x.von)&&ISO.test(x.bis)&&x.bis>=x.von).sort((a,b)=>a[1].von<b[1].von?-1:a[1].von>b[1].von?1:a[1].bis<b[1].bis?1:-1);
+function zeichneKal(){
+ const [y,m]=kMonat.split('-').map(Number),off=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7,tage=new Date(Date.UTC(y,m,0)).getUTCDate();
+ const start=plus(kMonat+'-01',-off),wochen=Math.ceil((off+tage)/7),ende=plus(start,wochen*7-1),h=heute(),MAXB=3;
+ $('k-titel').textContent=fMon.format(Date.UTC(y,m-1,1));
+ // Aufenthalte auf Bahnen verteilen, damit ein Balken über die Tage in derselben Zeile bleibt
+ const A=aufenthalte(),sicht=A.filter(([,x])=>x.von<=ende&&x.bis>=start),bahn=new Map(),enden=[];
+ for(const [id,x] of sicht){let l=enden.findIndex(e=>e<x.von);if(l<0){l=enden.length;enden.push('')}enden[l]=x.bis;bahn.set(id,l)}
+ let s=['Mo','Di','Mi','Do','Fr','Sa','So'].map(t=>`<span class="wt">${t}</span>`).join('');
+ for(let i=0;i<wochen*7;i++){
+  const d=plus(start,i),hier=sicht.filter(([,x])=>x.von<=d&&x.bis>=d),z=[];
+  const nb=hier.length?Math.max(...hier.map(([id])=>bahn.get(id)))+1:0;
+  for(let l=0;l<Math.min(nb,MAXB);l++){
+   const e=hier.find(([id])=>bahn.get(id)===l);
+   if(!e){z.push('<span class="bar leer"></span>');continue}
+   const x=e[1],a=x.von===d,en=x.bis===d;
+   z.push(`<span class="bar${a?' a':''}${en?' e':''}" style="background:${farbe(x.wer)}">${a||i%7===0?esc(x.wer):'&nbsp;'}</span>`);
+  }
+  const mehr=hier.filter(([id])=>bahn.get(id)>=MAXB).length;if(mehr)z.push(`<span class="mehr">+${mehr}</span>`);
+  const kl=[d.slice(0,7)!==kMonat?'aus':'',i%7>4?'we':'',d===h?'heu':'',d===kTag?'gew':''].filter(Boolean).join(' ');
+  s+=`<button class="${kl}" data-kt="${d}" aria-pressed="${d===kTag}" aria-label="${esc(fLang.format(utc(d))+(hier.length?': '+hier.map(([,x])=>x.wer).join(', '):''))}"><span class="nr">${+d.slice(8)}</span>${z.join('')}</button>`;
+ }
+ $('k-grid').innerHTML=s;
+ if(kTag){
+  const hier=A.filter(([,x])=>x.von<=kTag&&x.bis>=kTag);
+  $('k-tag').innerHTML=`<div class="p ktag"><b>${esc(fLang.format(utc(kTag)))}</b>${hier.length?`<ul class="kl">${hier.map(([,x])=>`<li><i class="punkt" style="background:${farbe(x.wer)}"></i><span class="kt">${esc(x.wer)} <span class="mut">${x.von===kTag&&x.bis===kTag?'Tagesbesuch':x.von===kTag?'Anreise':x.bis===kTag?'Abreise':'da'}</span>${x.notiz?`<br><span class="mut">${esc(x.notiz)}</span>`:''}</span></li>`).join('')}</ul>`:'<p class="hin">Niemand eingetragen.</p>'}<div class="knoepfe"><button class="kn" data-k="neu">Aufenthalt ab diesem Tag</button><button class="kn zweit" data-k="wetter">Wetter an diesem Tag</button></div></div>`;
+ }else $('k-tag').innerHTML='';
+ const li=([id,x])=>{const jetzt=x.von<=h&&x.bis>=h,bald=x.von>h?naechte(h,x.von):0;
+  return `<li><i class="punkt" style="background:${farbe(x.wer)}"></i><span class="kt"><b>${esc(x.wer)}</b>${jetzt?' <span class="da">jetzt da</span>':bald?` <span class="mut">in ${bald===1?'1 Tag':bald+' Tagen'}</span>`:''}<br>${esc(kd(x.von))}${x.bis!==x.von?' – '+esc(kd(x.bis)):''} · ${nWort(naechte(x.von,x.bis))}${x.notiz?`<br><span class="mut">${esc(x.notiz)}</span>`:''}</span><button class="x" data-k="edit" data-id="${esc(id)}" aria-label="${esc(x.wer)} bearbeiten">✎</button></li>`};
+ const kommend=A.filter(([,x])=>x.bis>=h),alt=A.filter(([,x])=>x.bis<h).reverse();
+ $('k-liste').innerHTML=kommend.map(li).join('')||'<li class="leer">Noch niemand eingetragen. Mit „+ Aufenthalt“ oder einem Tag im Kalender anfangen.</li>';
+ $('k-frueher').hidden=!alt.length;$('k-alt').innerHTML=alt.slice(0,30).map(li).join('');
+}
+function kInfo(){
+ const a=$('k-von').value,b=$('k-bis').value;
+ if(!ISO.test(a)||!ISO.test(b)){$('k-info').textContent='';return}
+ if(b<a){$('k-info').textContent='Die Abreise liegt vor der Anreise.';return}
+ const mit=[...new Set(aufenthalte().filter(([id,x])=>id!==kEdit&&x.von<=b&&x.bis>=a).map(([,x])=>x.wer))];
+ $('k-info').textContent=nWort(naechte(a,b))+'.'+(mit.length?' Gleichzeitig da: '+mit.join(', ')+'.':'');
+}
+function kFormular(id,von){
+ const x=id?obj(L.aufenthalte)[id]:null;kEdit=x?id:null;
+ $('k-ftitel').textContent=x?'Aufenthalt ändern':'Aufenthalt eintragen';
+ $('k-wer').value=x?x.wer:NAME;$('k-von').value=x?x.von:(von||heute());$('k-bis').value=x?x.bis:'';$('k-notiz').value=x&&x.notiz||'';
+ $('k-loesch').hidden=!x;$('k-form').hidden=false;kInfo();
+ $('k-form').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+$('k-vor').addEventListener('click',()=>{kMonat=plus(kMonat+'-01',-1).slice(0,7);zeichneKal()});
+$('k-nach').addEventListener('click',()=>{kMonat=plus(kMonat+'-01',32).slice(0,7);zeichneKal()});
+$('k-neu').addEventListener('click',()=>kFormular(null,kTag));
+$('k-grid').addEventListener('click',e=>{const b=e.target.closest('button[data-kt]');if(!b)return;kTag=kTag===b.dataset.kt?'':b.dataset.kt;if(kTag)kMonat=kTag.slice(0,7);zeichneKal()});
+$('v-kal').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
+ if(k==='neu')kFormular(null,kTag);else if(k==='edit')kFormular(b.dataset.id);else if(k==='wetter'){const d=kTag;zeige('wetter');setze(d)}});
+$('k-von').addEventListener('change',()=>{if(!$('k-bis').value||$('k-bis').value<$('k-von').value)$('k-bis').value=$('k-von').value;kInfo()});
+$('k-bis').addEventListener('change',kInfo);
+$('k-abbr').addEventListener('click',()=>{$('k-form').hidden=true;kEdit=null});
+$('k-loesch').addEventListener('click',()=>{const x=kEdit&&obj(L.aufenthalte)[kEdit];if(!x)return;
+ if(confirm(`Aufenthalt von ${x.wer} (${kd(x.von)}${x.bis!==x.von?' – '+kd(x.bis):''}) löschen?`)){aendern('DELETE','aufenthalte/'+kEdit);$('k-form').hidden=true;kEdit=null}});
+$('k-form').addEventListener('submit',e=>{e.preventDefault();
+ const wer=$('k-wer').value.trim().replace(/\s+/g,' ').slice(0,40),von=$('k-von').value,bis=$('k-bis').value,notiz=$('k-notiz').value.trim().replace(/\s+/g,' ').slice(0,120);
+ if(!wer||!ISO.test(von)||!ISO.test(bis)){alert('Bitte eintragen, wer kommt, und Anreise und Abreise wählen.');return}
+ if(bis<von){alert('Die Abreise liegt vor der Anreise.');return}
+ const alt=kEdit&&obj(L.aufenthalte)[kEdit],w={wer,von,bis,z:alt&&ok(alt.z)?alt.z:Date.now()};if(notiz)w.notiz=notiz;
+ const id=kEdit||nid();$('k-form').hidden=true;kEdit=null;kTag='';kMonat=von.slice(0,7);
+ aendern('PUT','aufenthalte/'+id,w);
+});
+
+function zeichne(){zeichneKal();zeichneAbreise();zeichneMit();const s=syncText();$('a-sync').textContent=s;$('k-sync').textContent=s;$('m-sync').textContent=syncText(true)}
 function zeige(v){
- ansicht=['wetter','abreise','mit'].includes(v)?v:'wetter';schreib('ansicht',ansicht);
+ ansicht=['wetter','kal','abreise','mit'].includes(v)?v:'wetter';schreib('ansicht',ansicht);
  $('v-wetter').hidden=$('fuss').hidden=document.querySelector('header .nav').hidden=ansicht!=='wetter';
- $('v-abreise').hidden=ansicht!=='abreise';$('v-mit').hidden=ansicht!=='mit';
+ $('v-kal').hidden=ansicht!=='kal';$('v-abreise').hidden=ansicht!=='abreise';$('v-mit').hidden=ansicht!=='mit';
  for(const b of document.querySelectorAll('.reiter button'))if(b.dataset.v===ansicht)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  scrollTo(0,0);
  if(ansicht==='wetter')render();else abgleich();
